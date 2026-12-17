@@ -1,0 +1,21 @@
+name: repro
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  repro:
+    strategy:
+      fail-fast: false
+      matrix:
+        claude-code: ["2.1.336", "latest"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Does the first request carry the tool the plugin's hooks module registers?
+        env:
+          CLAUDE_CODE_VERSION: ${{ matrix.claude-code }}
+        run: ./repro.sh
