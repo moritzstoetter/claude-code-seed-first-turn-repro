@@ -14,7 +14,7 @@ check() {
     docker run -d --name capture --network host -v "$PWD:/s" python:3-alpine python /s/capture.py 18080 /s/requests.jsonl > /dev/null
     sleep 2
     docker run --rm --network host -e ANTHROPIC_BASE_URL=http://127.0.0.1:18080 -e ANTHROPIC_API_KEY=sk-ant-dummy \
-        seed-repro sh -c "$2; claude -p hi --max-turns 1 --output-format stream-json --verbose < /dev/null > /dev/null"
+        seed-repro sh -c "$2; claude -p hi --max-turns 1 --output-format stream-json --verbose < /dev/null > /dev/null || true"
     docker rm -f capture > /dev/null
     printf '%-60s %s\n' "$1" "$(head -1 requests.jsonl | jq 'index("mcp__probe__ping") != null')"
 }
