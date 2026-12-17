@@ -2,7 +2,7 @@
 
 [![repro](https://github.com/moritzstoetter/claude-code-seed-first-turn-repro/actions/workflows/repro.yml/badge.svg)](https://github.com/moritzstoetter/claude-code-seed-first-turn-repro/actions/workflows/repro.yml)
 
-A reproduction for a Claude Code bug report.
+The reproduction for [anthropics/claude-code#118150](https://github.com/anthropics/claude-code/issues/118150).
 
 In a headless run (`claude -p`), a plugin whose hooks module registers a tool with `$.tool.register` in `session.start` has that tool in the first `/v1/messages` request only if the plugin was installed before the session.
 From a [seed dir](https://code.claude.com/docs/en/plugins/org.md#seed-containers-and-ci), or with `CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1`, the plugin is loaded after startup, and the first request goes out without its tool.
