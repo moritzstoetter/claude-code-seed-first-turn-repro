@@ -1,0 +1,1 @@
+{ "name": "probe", "owner": { "name": "repro" }, "plugins": [ { "name": "probe", "source": "./plugins/probe" } ] }
